@@ -1,0 +1,193 @@
+{
+  "project_metadata": {
+    "project_name": "TaskFlow",
+    "project_type": "productivity",
+    "description": "A modern todo application that helps users organize, track, and manage their daily tasks with a clean interface and real-time sync across devices.",
+    "core_purpose": "Solve the problem of task management and productivity by providing a simple yet powerful tool to track todos with filtering and editing capabilities",
+    "target_audience": "Professionals, students, and anyone looking to improve their productivity and task management",
+    "key_features": ["Add new todos", "Mark todos complete/incomplete", "Edit existing todos", "Delete todos", "Filter by status", "Responsive design", "Real-time persistence"]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Todo Dashboard",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Main interface for viewing, adding, and managing all todos with filtering capabilities",
+        "sections": ["Header with app title", "Todo input form", "Filter buttons (All, Active, Completed)", "Todo list display", "Todo counter and clear completed button"],
+        "content_notes": "Clean header with app logo/title 'TaskFlow'. Simple input field with 'Add' button. Three filter pills showing current/active/completed counts. Todo items displayed as cards with checkbox, text (strikethrough when completed), edit and delete buttons. Footer showing items left and clear completed option. Mobile-first responsive design with touch-friendly interactions.",
+        "data_needs": ["/api/todos", "/api/todos/:id", "/api/todos/:id"],
+        "is_protected": false
+      },
+      {
+        "page_name": "About",
+        "route": "/about",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Information about the TaskFlow app and its features",
+        "sections": ["Hero section", "Features showcase", "How it works", "Contact info"],
+        "content_notes": "Hero with app screenshot and tagline 'Your tasks, perfectly organized'. Features grid showing add, edit, filter, and responsive icons. Step-by-step guide on using the app. Simple contact form or email link.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": []
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "light",
+      "primary_color": "#5E6AD2",
+      "secondary_color": "#F0F2FF",
+      "accent_color": "#00D4AA",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "soft",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "TodoItem",
+        "type": "shared",
+        "used_on": ["Todo Dashboard"],
+        "purpose": "Individual todo item with checkbox, text, edit and delete functionality",
+        "props": ["todo: object", "onToggle: function", "onDelete: function", "onEdit: function"]
+      },
+      {
+        "component_name": "TodoInput",
+        "type": "shared",
+        "used_on": ["Todo Dashboard"],
+        "purpose": "Input field and button for adding new todos",
+        "props": ["onAddTodo: function", "placeholder: string"]
+      },
+      {
+        "component_name": "FilterButtons",
+        "type": "shared",
+        "used_on": ["Todo Dashboard"],
+        "purpose": "Filter controls for showing all, active, or completed todos",
+        "props": ["currentFilter: string", "onFilterChange: function", "counts: object"]
+      },
+      {
+        "component_name": "TodoCounter",
+        "type": "shared",
+        "used_on": ["Todo Dashboard"],
+        "purpose": "Shows remaining items count and clear completed button",
+        "props": ["activeCount: number", "completedCount: number", "onClearCompleted: function"]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": ["About", "Privacy", "Terms"]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/todos",
+        "method": "GET",
+        "purpose": "Retrieve all todos",
+        "request_body": {},
+        "response": { "todos": "array of todo objects", "count": "number" },
+        "auth": false,
+        "used_by": ["Todo Dashboard"]
+      },
+      {
+        "endpoint": "/api/todos",
+        "method": "POST",
+        "purpose": "Create a new todo",
+        "request_body": { "text": "string", "completed": "boolean" },
+        "response": { "todo": "todo object", "id": "string" },
+        "auth": false,
+        "used_by": ["Todo Dashboard"]
+      },
+      {
+        "endpoint": "/api/todos/:id",
+        "method": "PUT",
+        "purpose": "Update an existing todo (text or completion status)",
+        "request_body": { "text": "string (optional)", "completed": "boolean (optional)" },
+        "response": { "todo": "todo object" },
+        "auth": false,
+        "used_by": ["Todo Dashboard"]
+      },
+      {
+        "endpoint": "/api/todos/:id",
+        "method": "DELETE",
+        "purpose": "Delete a todo",
+        "request_body": {},
+        "response": { "success": "boolean", "deletedId": "string" },
+        "auth": false,
+        "used_by": ["Todo Dashboard"]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Todos",
+          "fields": {
+            "id": "UUID PRIMARY KEY",
+            "text": "TEXT NOT NULL",
+            "completed": "BOOLEAN DEFAULT false",
+            "created_at": "TIMESTAMP DEFAULT NOW()",
+            "updated_at": "TIMESTAMP DEFAULT NOW()"
+          },
+          "relationships": [],
+          "indexes": ["created_at", "completed"]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": []
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "none",
+      "auth": "None",
+      "dependencies": [
+        "github.com/lib/pq",
+        "github.com/gorilla/mux",
+        "github.com/rs/cors"
+      ]
+    }
+  }
+}

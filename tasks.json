@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-17T05:01:04.421086713Z",
+  "total_tasks": 12,
+  "completed_tasks": 3,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "Create Todos PostgreSQL schema",
+      "description": "Define the Todos table with fields: id (UUID PRIMARY KEY), text (TEXT NOT NULL), completed (BOOLEAN DEFAULT false), created_at (TIMESTAMP DEFAULT NOW()), updated_at (TIMESTAMP DEFAULT NOW()). Add indexes on created_at and completed columns.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/schema.sql"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/todos endpoint",
+      "description": "Implement GET /api/todos to retrieve all todos. Response format: { count: number, todos: array of { id, text, completed, created_at, updated_at } }. Use gorilla/mux, lib/pq driver, and handle CORS via rs/cors. No auth required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/get_todos.go"
+    },
+    {
+      "id": "task_003",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/todos endpoint",
+      "description": "Implement POST /api/todos to create a new todo. Expect JSON body { text: string, completed: boolean }. Return 201 with JSON { id: string, todo: object }. Validate text is non-empty. Use UUID v4 for id.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/post_todos.go"
+    },
+    {
+      "id": "task_004",
+      "category": "backend",
+      "type": "api",
+      "title": "PUT /api/todos/:id endpoint",
+      "description": "Implement PUT /api/todos/:id to update text and/or completed status. Expect optional JSON body { text?: string, completed?: boolean }. Return 200 with updated todo object. Return 404 if id not found.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/put_todo.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "DELETE /api/todos/:id endpoint",
+      "description": "Implement DELETE /api/todos/:id to delete a todo. Return 200 with JSON { deletedId: string, success: boolean }. Return 404 if id not found.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/delete_todo.go"
+    },
+    {
+      "id": "task_006",
+      "category": "frontend",
+      "type": "component",
+      "title": "TodoItem component",
+      "description": "Glassmorphic card with checkbox (strikethrough text when checked), inline edit on double-click, and delete icon. Props: todo object, onToggle(id), onDelete(id), onEdit(id, newText). Use Framer Motion for subtle hover and check animations. Tailwind styling with primary #5E6AD2, accent #00D4AA, soft shadows, large rounded corners.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TodoItem.jsx"
+    },
+    {
+      "id": "task_007",
+      "category": "frontend",
+      "type": "component",
+      "title": "TodoInput component",
+      "description": "Glassmorphic input with 'Add' button. Controlled input state. Props: onAddTodo(text), placeholder string. Validates non-empty text. Framer Motion scale on button press. Tailwind styling matching theme.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TodoInput.jsx"
+    },
+    {
+      "id": "task_008",
+      "category": "frontend",
+      "type": "component",
+      "title": "FilterButtons component",
+      "description": "Three glass pills: All, Active, Completed. Shows counts inside pills. Props: currentFilter ('all'|'active'|'completed'), onFilterChange(filter), counts object { all, active, completed }. Active pill highlighted with primary color.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/FilterButtons.jsx"
+    },
+    {
+      "id": "task_009",
+      "category": "frontend",
+      "type": "component",
+      "title": "TodoCounter component",
+      "description": "Footer bar displaying 'X items left' and 'Clear completed' button. Props: activeCount number, completedCount number, onClearCompleted(). Button disabled when completedCount is 0. Glassmorphic style.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TodoCounter.jsx"
+    },
+    {
+      "id": "task_010",
+      "category": "frontend",
+      "type": "page",
+      "title": "Todo Dashboard page",
+      "description": "Landing page at '/'. Uses TodoInput, TodoItem, FilterButtons, TodoCounter. Fetches todos from GET /api/todos on mount. Maintains filter state and computed counts. Implements handlers for add, toggle, edit, delete, clear-completed, and filter change. Wraps content in glassmorphic container with header 'TaskFlow'. Mobile-first responsive grid.",
+      "status": "completed",
+      "dependencies": [
+        "task_002",
+        "task_003",
+        "task_004",
+        "task_005",
+        "task_006",
+        "task_007",
+        "task_008",
+        "task_009"
+      ],
+      "file_path": "frontend/src/pages/TodoDashboard.jsx",
+      "started_at": "2026-02-17T05:01:07.448131963Z",
+      "completed_at": "2026-02-17T05:01:37.588038074Z"
+    },
+    {
+      "id": "task_011",
+      "category": "frontend",
+      "type": "page",
+      "title": "About page",
+      "description": "Static page at '/about'. Hero with app screenshot and tagline 'Your tasks, perfectly organized'. Features grid (add, edit, filter, responsive icons). How-it-works steps. Contact email link. Glassmorphic cards with Inter font, soft shadows, large rounded corners.",
+      "status": "completed",
+      "dependencies": [],
+      "file_path": "frontend/src/pages/About.jsx",
+      "started_at": "2026-02-17T05:01:37.699276641Z",
+      "completed_at": "2026-02-17T05:02:06.334864151Z"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx root component",
+      "description": "React Router v6 setup. Routes: '/' -\u003e TodoDashboard, '/about' -\u003e About. Top header navigation with TaskFlow logo/title and nav links (Dashboard, About). Footer with links (About, Privacy, Terms). Global glassmorphism theme wrapper. Imports and registers all components and pages. Provides system-wide context: backend endpoints [/api/todos (GET,POST,PUT,DELETE)], database model Todos(id, text, completed, created_at, updated_at), pages (TodoDashboard, About), components (TodoItem, TodoInput, FilterButtons, TodoCounter).",
+      "status": "completed",
+      "dependencies": [
+        "task_010",
+        "task_011"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-02-17T05:02:06.512577554Z",
+      "completed_at": "2026-02-17T05:02:09.306769106Z"
+    }
+  ]
+}
